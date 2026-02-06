@@ -82,7 +82,7 @@ namespace BookAccounting.Controllers
         [ValidateAntiForgeryToken]
         public async Task<ActionResult> Edit([Bind(Include = "Id,StoreId,BookId,Quantity")] Bookstore bookstore)
         {
-            if (db.Bookstores.Any(x => x.StoreId == bookstore.StoreId && x.BookId == bookstore.BookId && x.Id == bookstore.Id))
+            if (db.Bookstores.Any(x => x.StoreId == bookstore.StoreId && x.BookId == bookstore.BookId && x.Id != bookstore.Id))
             {
                 ModelState.AddModelError("StoreId", "В магазине уже имеется такая книга");
                 ModelState.AddModelError("BookId", "В магазине уже имеется такая книга");
