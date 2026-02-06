@@ -1,0 +1,130 @@
+﻿@model IEnumerable<BookAccounting.Book>
+
+<p>
+    @Html.ActionLink("Добавить", "Create", "Book", new { }, new { @class = "createDialog", data_dialog_title = "Создание книги" })
+</p>
+<h2>Книги</h2>
+<div style="max-height: 400px; overflow: auto;">
+    <table class="table table-bordered table-hover">
+        <tbody>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Title)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Author)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Genre)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ISBN)
+                </th>
+                <th></th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Author)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Genre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ISBN)
+                    </td>
+                    <td>
+                        @Html.ActionLink("Редактировать", "Edit", new { id = item.Id }, new { @class = "editDialog", data_dialog_title = "Редактирование книги" }) |
+                        @Html.ActionLink("Удалить", "Delete", new { id = item.Id }, new { @class = "deleteDialog", data_dialog_title = "Удаление книги" })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div> 
+@section scripts
+    {
+    <script src="//code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script type="text/javascript">
+
+    $(document).ready(function () {
+
+    $.ajaxSetup({ cache: false });
+
+    $(".createDialog").on("click", function (e) {
+    e.preventDefault();
+
+    $("<div id='dialogContent'></div>")
+    .addClass("dialog")
+    .appendTo("body")
+    .load(this.href)
+    .dialog({
+    title: $(this).attr("data-dialog-title"),
+    close: function () { $(this).remove() },
+    modal: true,
+    buttons: {
+    "Сохранить": function () {
+    $.ajax({
+    url: "@Url.Action("Create", "Book")",
+    type: "POST",
+    data: $('form').serialize(),
+    datatype: "json",
+    success: function (result) {
+
+    $("#dialogContent").html(result);
+    }
+    });
+    }
+    }
+    });
+    });
+
+ $(".editDialog").on("click", function (e) {
+ e.preventDefault();
+
+ $("<div id='dialogContent'></div>")
+ .addClass("dialog")
+ .appendTo("body")
+ .load(this.href)
+ .dialog({
+ title: $(this).attr("data-dialog-title"),
+ close: function () { $(this).remove() },
+ modal: true,
+ buttons: {
+ "Сохранить": function () {
+ $.ajax({
+ url: "@Url.Action("Edit", "Book")",
+ type: "POST",
+ data: $('form').serialize(),
+ datatype: "json",
+ success: function (result) {
+
+ $("#dialogContent").html(result);
+ }
+ });
+ }
+ }
+ });
+ });
+
+            $(".deleteDialog").on("click", function (e) {
+            e.preventDefault();
+
+            $("<div></div>")
+                .addClass("dialog")
+                .appendTo("body")
+                .dialog({
+                    title: $(this).attr("data-dialog-title"),
+                     close: function () { $(this).remove() },
+                    modal: true
+                })
+                .load(this.href);
+        });
+    });
+    </script>
+}

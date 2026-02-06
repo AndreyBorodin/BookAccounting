@@ -1,0 +1,72 @@
+﻿@model IEnumerable<BookAccounting.DTO.BookDto>
+
+
+<h2>Поиск книг</h2>
+
+@using (Html.BeginForm("Search", "Book", FormMethod.Get))
+{
+    <div class="form-group">
+        <label for="searchTerm">Поиск:</label>
+        @Html.TextBox("searchTerm", ViewBag.SearchTerm as string, new { @class = "form-control" })
+        <input type="submit" value="Искать" class="btn btn-primary" />
+    </div>
+}
+
+<div style="max-height: 400px; overflow: auto;">
+    <table class="table table-bordered table-hover">
+        <tbody>
+            <tr>
+                <th>
+                    Id
+                </th>
+                <th>
+                    Название
+                </th>
+                <th>
+                    Автор
+                </th>
+                <th>
+                    Жанр
+                </th>
+                <th>
+                    ISBN
+                </th>
+                <th>
+                    Количество
+                </th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Title)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Author)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Genre)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ISBN)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Quantity)
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+@section scripts
+    {
+    <script src="//code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script type="text/javascript">
+
+
+    </script>
+}

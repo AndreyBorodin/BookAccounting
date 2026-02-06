@@ -1,0 +1,43 @@
+﻿@model BookAccounting.Bookstore
+
+
+<div>
+    <h4>Bookstore</h4>
+    <hr />
+    <dl class="dl-horizontal">
+
+        <dt>
+            Магазин
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Store.Name)
+        </dd>
+        <dt>
+            книга
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Book.Title)
+        </dd>
+
+        <dt>
+            Количество
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Quantity)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions no-color">
+            <input type="submit" value="Удалить" />
+        </div>
+    }
+</div>
+
